@@ -1,0 +1,32 @@
+import java.util.Scanner;
+
+class Encoder {
+    public static void main(String[] args) {
+        
+        Scanner scanner = new Scanner(System.in); 
+        System.out.println("Enter input string: ");
+        String input = scanner.nextLine();
+        System.out.println("input is: " + input);
+    
+        char[] inputArray = input.toCharArray();
+        String output = encode(inputArray);
+        System.out.println("Encoded String: " + output);
+    }
+    
+    public static String encode(char[] input) {
+        StringBuilder output = new StringBuilder();
+        int len = input.length;
+        for (int i=0, count=1; i<len; i++) {
+            /* If current character is the last item in the array 
+               or the current character is different from next character, 
+              then adding it to output string.  */
+            if ((i == len-1) || (input[i] != input[i+1])) {
+                output.append(input[i]).append(count);
+                count = 1;
+            } else {
+                count++;
+            }
+        }
+        return output.toString();
+    }
+}
